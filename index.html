@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年Q2数智化考核指标成绩查询</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.container {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    max-width: 900px;
+    width: 100%;
+    overflow: hidden;
+}
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 40px 30px;
+    text-align: center;
+}
+.header h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+.header p {
+    font-size: 14px;
+    opacity: 0.85;
+}
+.search-section {
+    padding: 40px 30px;
+}
+.search-section h2 {
+    text-align: center;
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+.input-group {
+    margin-bottom: 20px;
+}
+.input-group label {
+    display: block;
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+.input-group input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+.btn-search {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.1s;
+}
+.btn-search:hover { opacity: 0.9; }
+.btn-search:active { transform: scale(0.98); }
+.btn-back {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    background: #f0f0f0;
+    color: #555;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+.btn-back:hover { background: #e0e0e0; }
+.error-msg {
+    color: #e74c3c;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 15px;
+    display: none;
+}
+.result-section {
+    display: none;
+    padding: 30px;
+}
+.result-title {
+    text-align: center;
+    color: #333;
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+.score-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+.score-card h3 {
+    color: #444;
+    font-size: 16px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(102,126,234,0.2);
+}
+.score-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.score-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.score-item .label {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 8px;
+}
+.score-item .value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #667eea;
+}
+.score-item .value.ai { color: #e17055; }
+.score-item .value.doc { color: #00b894; }
+.sub-table {
+    margin-top: 10px;
+    overflow-x: auto;
+}
+.sub-table h3 {
+    color: #444;
+    font-size: 16px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(102,126,234,0.2);
+}
+.sub-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.sub-table th {
+    background: #667eea;
+    color: #fff;
+    padding: 10px 8px;
+    text-align: center;
+    white-space: nowrap;
+}
+.sub-table th:first-child { border-radius: 8px 0 0 0; }
+.sub-table th:last-child { border-radius: 0 8px 0 0; }
+.sub-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+.sub-table tr:nth-child(even) td {
+    background: #f9f9f9;
+}
+.sub-table tr:hover td {
+    background: #f0f4ff;
+}
+.dept-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    background: #e8ecf4;
+    color: #667eea;
+}
+.self-row td {
+    background: #fff8e1 !important;
+    font-weight: 600;
+}
+@media (max-width: 600px) {
+    .score-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 20px; }
+    .sub-table { font-size: 12px; }
+    .sub-table th, .sub-table td { padding: 6px 4px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📊 2026年Q2数智化考核指标成绩查询</h1>
+        <p>请输入姓名和员工工号进行查询</p>
+    </div>
+    <div class="search-section" id="searchSection">
+        <h2>🔒 成绩查询验证</h2>
+        <div class="input-group">
+            <label>👤 姓名</label>
+            <input type="text" id="nameInput" placeholder="请输入姓名" autocomplete="off">
+        </div>
+        <div class="input-group">
+            <label>🆔 员工工号</label>
+            <input type="text" id="idInput" placeholder="请输入员工工号" autocomplete="off">
+        </div>
+        <button class="btn-search" onclick="doSearch()">🔍 查询成绩</button>
+        <div class="error-msg" id="errorMsg"></div>
+    </div>
+    <div class="result-section" id="resultSection"></div>
+</div>
+
+<script>
+const ALL_DATA = [{"name": "张子昊", "id": "202603020004", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "朱婉婷", "id": "Z20180301001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "1.5", "ai_score": "0", "doc_match": "4", "doc_score": "12"}, {"name": "龚旭", "id": "Z20180308001", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ工厂组", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "付宇佳", "id": "D20190902010", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "陈丽", "id": "201909020002", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "-", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "田正良", "id": "202002240001", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "中式快餐研发组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "丁昊", "id": "202601040001", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "云与系统运维小组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "黄健", "id": "201008040001", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "黄红卫", "id": "202512010007", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "西式快餐研发组", "role": "none", "ai_match": "2", "ai_score": "0", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "戚晓峰", "id": "202004270001", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "中式快餐研发组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "吴秋萍", "id": "201112120001", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "西式快餐研发组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "吴斌", "id": "202104120004", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "云与系统运维小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "徐俊", "id": "201304010008", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐品牌及用户运营部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "吕韦辰", "id": "T0023", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "-", "role": "special_manager", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "韩佳羽", "id": "202604200002", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "精料组", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "4", "doc_score": "12"}, {"name": "和芳瑜", "id": "201011120004", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐用户运营部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "姜星辰", "id": "201811010003", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐用户运营部", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "陈圣杰", "id": "202407010005", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐开发加盟拓展部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "郭振男", "id": "202508180003", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐用户运营部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "经珊", "id": "Z20160118001", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "赵佳倩", "id": "202603230001", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐本地生活运营部", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "5", "doc_score": "13"}, {"name": "张神杰", "id": "202403180004", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "杨浩", "id": "202511030002", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "技术架构小组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "师晓磊", "id": "201010150001", "dept4": "大TQ事业", "dept5": "大TQ执董办公室", "dept6": "-", "role": "none", "ai_match": "3", "ai_score": "0", "doc_match": "3.5", "doc_score": "3.5"}, {"name": "邱雅馨", "id": "202505260005", "dept4": "餐饮群总部", "dept5": "业务洞察分析部", "dept6": "-", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "陈己秀", "id": "201609200002", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "西式快餐研发组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "莫启荣", "id": "L201308010004", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "刘逸之", "id": "202509220001", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智运营小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "刘红莉", "id": "201909160003", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "咖啡饮料轻食组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "刘颖", "id": "Z20171116002", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "卞枭", "id": "Z20210804002", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "王忠维", "id": "202604070002", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "中式快餐研发组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "姚智捷", "id": "202004160006", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智运营小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "唐麒俊", "id": "202109130006", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "云与系统运维小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "张雪冬", "id": "201804020050", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数据中台小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "施汉杰", "id": "201202150001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "高敏慈", "id": "T0048", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "吴丹", "id": "202602240001", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐本地生活运营部", "role": "manager", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "地力亚尔·吐尔地", "id": "202502100003", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "姚凤阳", "id": "200710010410", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐开发加盟拓展部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "刘勇", "id": "202311010002", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐营运推进及训练部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "张凯芸", "id": "202506030003", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "消费者与数智营销小组", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "袁吉祥", "id": "201904220819", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智门店小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "诸逸婧", "id": "202309040002", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐品牌及用户运营部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "庞相勇", "id": "199707010266", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "-", "role": "special_manager", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "李纯冬", "id": "200004010218", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐开发加盟拓展部", "role": "manager", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "姬文林", "id": "199912010003", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐开发加盟拓展部", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "潘明玥", "id": "201707010101", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐开发加盟拓展部", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "张嘉懿", "id": "202412100001", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐品牌及用户运营部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "王煜云", "id": "202110180002", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐开发加盟拓展部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "康浩", "id": "202005110002", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐品牌及用户运营部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "范欢欢", "id": "201805010093", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐营运推进及训练部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "文宜南", "id": "202408010003", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐用户运营部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "郑建鑫", "id": "200805010005", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐本地生活运营部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "董浩志", "id": "202006010003", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "咖啡饮料轻食组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "聂艳萍", "id": "Z20210705003", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "郁欢", "id": "Z20160503001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "1.5", "ai_score": "0", "doc_match": "4", "doc_score": "12"}, {"name": "郭晓菁", "id": "202510130004", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "付奇", "id": "201101040004", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐营运推进及训练部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "张佳燕", "id": "Z20240701001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "王韦", "id": "202111150002", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数据中台小组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "邓云", "id": "201003280002", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "-", "role": "manager", "ai_match": "3.5", "ai_score": "4", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "肖秋勇", "id": "201908260001", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐品牌及用户运营部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "杨欣", "id": "Z20181217001", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ工厂组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "王醒月", "id": "202512010004", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐本地生活运营部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "仲菲", "id": "Z20160718016", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ工厂组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "郭震", "id": "Z20210701003", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ工厂组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "王晴", "id": "Z20190408194", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ工厂组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "郭建伟", "id": "Z20100328001", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ工厂组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "曹训志", "id": "202604270003", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "技术架构小组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "赵宏鑫", "id": "202007130004", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "张普明", "id": "199912160001", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "-", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "6.5"}, {"name": "卞海燕", "id": "Z20231106001", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ工厂组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "沙云涛", "id": "Z20210607003", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ工厂组", "role": "none", "ai_match": "1.5", "ai_score": "0", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "江居杰", "id": "Z20240513003", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ工厂组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "张梅", "id": "200411010347", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智科技中心数智门店小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "李楠", "id": "201004230003", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "none", "ai_match": "2", "ai_score": "0", "doc_match": "4", "doc_score": "12"}, {"name": "汪诗新", "id": "200901060001", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "西式快餐研发组", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "黄雯薇", "id": "202310090001", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐品牌及用户运营部", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "4", "doc_score": "12"}, {"name": "李龙", "id": "Z20240401004", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "王悦", "id": "202505260002", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "消费者与数智营销小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "曹宜婧", "id": "Z20170801002", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "王佩", "id": "202605110001", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "none", "ai_match": "1.5", "ai_score": "0", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "刘陈", "id": "201608080004", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "咖啡饮料轻食组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "候小云", "id": "202405060005", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "丁成刚", "id": "201607010015", "dept4": "大TQ事业", "dept5": "大TQ法务及合规部", "dept6": "大TQ法务组", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "范伟", "id": "200504010014", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "4", "doc_score": "12"}, {"name": "胡镇", "id": "200310010001", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "李晓波", "id": "200808010007", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "叶欣", "id": "202312040001", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "侯万里", "id": "Z20180712001", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ工厂组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "王寅", "id": "202011010004", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "顾天宇", "id": "202511170001", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "技术架构小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "邢艳辉", "id": "200703120001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "李俊", "id": "200711010001", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐开发加盟拓展部", "role": "manager", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "屠璐丹", "id": "202407010007", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "陆磊", "id": "202107270001", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "3.5", "doc_score": "3.5"}, {"name": "杨文惠", "id": "202603090002", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "孙剑", "id": "200312290002", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智后勤小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "曾悦平", "id": "201807020068", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "业务中台小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "张晓丹", "id": "202104260255", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "消费者与数智营销小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "丁菲", "id": "202305220011", "dept4": "餐饮群总部", "dept5": "业务洞察分析部", "dept6": "-", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "梁美玲", "id": "Z20160314001", "dept4": "大TQ事业", "dept5": "大TQ执行长办公室", "dept6": "大TQ经营企划组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "高耀", "id": "L202311130001", "dept4": "大TQ事业", "dept5": "大TQ执行长办公室", "dept6": "大TQ经营企划组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "钱骏", "id": "202406060003", "dept4": "餐饮群总部", "dept5": "总经办", "dept6": "-", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "刘星辰", "id": "201002160001", "dept4": "大TQ事业", "dept5": "大TQ执行长办公室", "dept6": "大TQ经营企划组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "李沫", "id": "200112010008", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "潘翔", "id": "202207180001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "陈琳丽", "id": "201811150002", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "魏梦铎", "id": "202404010007", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "消费者与数智营销小组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "杨良奎", "id": "201206150001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "赵丹", "id": "202405060006", "dept4": "大TQ事业", "dept5": "大TQ法务及合规部", "dept6": "大TQ合规及内控组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "高程", "id": "202109010015", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "程文静", "id": "L202211140001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "顾军", "id": "202505260003", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ门店组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "张林波", "id": "202403110002", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "王轶婷", "id": "202508180004", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "张兴晨", "id": "202603020003", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智门店小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "雷婷", "id": "202510130002", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐本地生活运营部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "袁玉霞", "id": "200608010014", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐营运推进及训练部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "王影", "id": "202403180005", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "高宇", "id": "202405130006", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "刘云霞", "id": "202308140006", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数据中台小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "韩治刚", "id": "201904240002", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "精料组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "柳俊秀", "id": "202404150004", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐用户运营部", "role": "manager", "ai_match": "4", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "施晨怡", "id": "202205050005", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "虞潇雪", "id": "202401150003", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数据中台小组", "role": "none", "ai_match": "3", "ai_score": "0", "doc_match": "4", "doc_score": "12"}, {"name": "徐心怡", "id": "202206130002", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "2", "ai_score": "0", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "庄映虹", "id": "Z20170801001", "dept4": "大TQ事业", "dept5": "大TQ法务及合规部", "dept6": "大TQ法务组", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "5", "doc_score": "13"}, {"name": "黄梦婷", "id": "202501020001", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐用户运营部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "花艳", "id": "202005060005", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ门店组", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "姜妍", "id": "200707020001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "1.5", "ai_score": "0", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "董路路", "id": "201612013127", "dept4": "大TQ事业", "dept5": "大TQ食品安全中心", "dept6": "大TQ门店组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "贾夕尧", "id": "202510130001", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐用户运营部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "方园", "id": "202504230001", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "4.5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "蒋冰倩", "id": "202504210003", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "5", "doc_score": "13"}, {"name": "孙欢", "id": "202105100005", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐本地生活运营部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "邱集锐", "id": "202509220002", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智门店小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "徐杨祯", "id": "202506030002", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "云与系统运维小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "马颖涯", "id": "202505260006", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐本地生活运营部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "吴安东", "id": "202606010005", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "西式快餐研发组", "role": "none", "ai_match": "1.5", "ai_score": "0", "doc_match": "3", "doc_score": "3"}, {"name": "高晓妍", "id": "202405220001", "dept4": "餐饮群总部", "dept5": "业务洞察分析部", "dept6": "-", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "王艳辉", "id": "200411010348", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智后勤小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "王婷", "id": "200308010001", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "张艳莉", "id": "202506160005", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐本地生活运营部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "张伟", "id": "202512010008", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐开发加盟拓展部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "尤优", "id": "202303130001", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "3", "ai_score": "0", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "方丽堃", "id": "202601040003", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "3", "ai_score": "0", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "陈文", "id": "201906170001", "dept4": "餐饮群总部", "dept5": "研发中心", "dept6": "咖啡饮料轻食组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "钟鹤翎", "id": "202511170002", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "3", "ai_score": "0", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "王丽婷", "id": "202506270002", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "赵园园", "id": "201701160713", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智运营小组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "易超", "id": "202309180002", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "2", "ai_score": "0", "doc_match": "3.5", "doc_score": "3.5"}, {"name": "陈彦溪", "id": "202210240002", "dept4": "餐饮群总部", "dept5": "业务洞察分析部", "dept6": "-", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "杨杏平", "id": "202306070002", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "邢益群", "id": "202603020005", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "none", "ai_match": "2", "ai_score": "0", "doc_match": "-", "doc_score": "-"}, {"name": "刘博宇", "id": "201203020218", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐开发加盟拓展部", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "朱俊杰", "id": "202407010004", "dept4": "餐饮群总部", "dept5": "业务洞察分析部", "dept6": "-", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "郁文佳", "id": "Z20191029001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "厉诚才", "id": "201402170003", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智后勤小组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "王馨", "id": "201204160003", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐品牌及用户运营部", "role": "none", "ai_match": "2", "ai_score": "0", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "姚磊", "id": "202403010212", "dept4": "餐饮群总部", "dept5": "总经办", "dept6": "-", "role": "special_manager", "ai_match": "3.5", "ai_score": "4", "doc_match": "3.5", "doc_score": "3.5"}, {"name": "熊淑梅", "id": "200205160001", "dept4": "大TQ事业", "dept5": "大TQ执行长办公室", "dept6": "大TQ经营企划组", "role": "manager", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "于俊", "id": "201201040331", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "数智运营小组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "张墨琦", "id": "202107120019", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "4", "doc_score": "12"}, {"name": "李江", "id": "199904010202", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "manager", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "谢春雷", "id": "199709010006", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐营运及训练部", "role": "none", "ai_match": "4.3", "ai_score": "7", "doc_match": "2", "doc_score": "2"}, {"name": "王美琴", "id": "200208010001", "dept4": "餐饮群总部", "dept5": "中式快餐事业本部", "dept6": "中式快餐营运推进及训练部", "role": "manager", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "刘洋", "id": "L202109160001", "dept4": "大TQ事业", "dept5": "大TQ财务中心", "dept6": "大TQ账务组", "role": "none", "ai_match": "3", "ai_score": "0", "doc_match": "3.5", "doc_score": "3.5"}, {"name": "刘扬", "id": "202512010005", "dept4": "餐饮群总部", "dept5": "西式快餐事业本部", "dept6": "西式快餐品牌行销部", "role": "manager", "ai_match": "1.5", "ai_score": "0", "doc_match": "4", "doc_score": "12"}, {"name": "戴佳炜", "id": "202505060006", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "崔凯军", "id": "199705150001", "dept4": "大TQ事业", "dept5": "大TQ执行长办公室", "dept6": "-", "role": "special_manager", "ai_match": "3.5", "ai_score": "4", "doc_match": "5", "doc_score": "13"}, {"name": "罗智隆", "id": "202601040002", "dept4": "餐饮群总部", "dept5": "数智科技中心", "dept6": "业务中台小组", "role": "none", "ai_match": "1.5", "ai_score": "0", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "杨颖蓉", "id": "202106010004", "dept4": "大TQ事业", "dept5": "大TQ人力发展中心", "dept6": "大TQ业务支持组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "陈皖", "id": "202606010003", "dept4": "董事长室", "dept5": "便利餐饮连锁事业财务部", "dept6": "便利餐饮连锁事业资金组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "5", "doc_score": "13"}, {"name": "胡紫怡", "id": "202505060003", "dept4": "董事长室", "dept5": "便利餐饮连锁事业财务部", "dept6": "便利餐饮连锁事业资金组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "杨林芬", "id": "200404010251", "dept4": "董事长室", "dept5": "便利餐饮连锁事业财务部", "dept6": "便利餐饮连锁事业效能效益组", "role": "none", "ai_match": "1.5", "ai_score": "0", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "吴丹", "id": "202505260007", "dept4": "董事长室", "dept5": "便利餐饮连锁事业集团数智科技组", "dept6": "便利餐饮连锁事业集团数智科技组", "role": "special_manager", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "周玮", "id": "202604070001", "dept4": "董事长室", "dept5": "便利餐饮连锁事业集团数智科技组", "dept6": "便利餐饮连锁事业集团数智科技组", "role": "none", "ai_match": "4.2", "ai_score": "7", "doc_match": "4", "doc_score": "12"}, {"name": "葛齐", "id": "201412250001", "dept4": "董事长室", "dept5": "便利餐饮连锁事业战略及经营企划部", "dept6": "便利餐饮连锁事业投资组", "role": "none", "ai_match": "1.5", "ai_score": "0", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "冯荟萃", "id": "202405060008", "dept4": "董事长室", "dept5": "便利餐饮连锁事业财务部", "dept6": "便利餐饮连锁事业资金组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "陈玺羽", "id": "201710130027", "dept4": "董事长室", "dept5": "便利餐饮连锁事业战略及经营企划部", "dept6": "便利餐饮连锁事业经营企划组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "王敏崧", "id": "201707020305", "dept4": "董事长室", "dept5": "便利餐饮连锁事业法务及交易合规部", "dept6": "-", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "王海花", "id": "201907080078", "dept4": "董事长室", "dept5": "便利餐饮连锁事业财务部", "dept6": "便利餐饮连锁事业资金组", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "方嘉玲", "id": "202104270003", "dept4": "董事长室", "dept5": "便利餐饮连锁事业财务部", "dept6": "便利餐饮连锁事业资金组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "石颖", "id": "201209110342", "dept4": "董事长室", "dept5": "便利餐饮连锁事业法务组", "dept6": "便利餐饮连锁事业法务组", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "4", "doc_score": "12"}, {"name": "张芳芳", "id": "T0028", "dept4": "董事长室", "dept5": "便利餐饮连锁事业财务部", "dept6": "-", "role": "special_manager", "ai_match": "1.5", "ai_score": "0", "doc_match": "3.5", "doc_score": "6.5"}, {"name": "游仁宏", "id": "201508131080", "dept4": "董事长室", "dept5": "便利餐饮连锁事业整合行销组", "dept6": "-", "role": "none", "ai_match": "3", "ai_score": "0", "doc_match": "3.5", "doc_score": "6.5"}, {"name": "郑王菁", "id": "202605060006", "dept4": "董事长室", "dept5": "便利餐饮连锁事业战略及经营企划部", "dept6": "便利餐饮连锁事业经营企划组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "李昊", "id": "202105100007", "dept4": "董事长室", "dept5": "便利餐饮连锁事业社会责任与公共事务组", "dept6": "-", "role": "none", "ai_match": "5", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}, {"name": "王洁", "id": "200806100001", "dept4": "董事长室", "dept5": "便利餐饮连锁事业人力发展组", "dept6": "-", "role": "none", "ai_match": "3.5", "ai_score": "4", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "游利亚", "id": "201805020006", "dept4": "董事长室", "dept5": "便利餐饮连锁事业财务部", "dept6": "便利餐饮连锁事业资金组", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "3.5", "doc_score": "8.5"}, {"name": "李斌", "id": "202510090006", "dept4": "董事长室", "dept5": "便利餐饮连锁事业战略及经营企划部", "dept6": "-", "role": "none", "ai_match": "4", "ai_score": "7", "doc_match": "4.5", "doc_score": "12.5"}];
+const SPECIAL_MANAGERS = {"199707010266": {"type": "dept5", "values": ["中式快餐事业本部"]}, "202403010212": {"type": "dept4", "values": ["餐饮群总部"], "sort_by_dept6": true}, "199705150001": {"type": "dept4", "values": ["大TQ事业"]}, "T0028": {"type": "dept5", "values": ["大TQ财务中心", "便利餐饮连锁事业财务部"]}, "202505260007": {"type": "dept5", "values": ["数智科技中心"]}, "T0023": {"type": "dept5", "values": ["研发中心"]}};
+
+function doSearch() {
+    const name = document.getElementById('nameInput').value.trim();
+    const empId = document.getElementById('idInput').value.trim();
+    const errorMsg = document.getElementById('errorMsg');
+    errorMsg.style.display = 'none';
+
+    if (!name || !empId) {
+        errorMsg.textContent = '⚠️ 请同时输入姓名和员工工号';
+        errorMsg.style.display = 'block';
+        return;
+    }
+
+    // 同时匹配姓名和工号
+    const person = ALL_DATA.find(p => p.name === name && p.id === empId);
+
+    if (!person) {
+        errorMsg.textContent = '❌ 姓名或员工工号不正确，请确认后重新输入';
+        errorMsg.style.display = 'block';
+        return;
+    }
+
+    showResult(person);
+}
+
+function showResult(person) {
+    const searchSection = document.getElementById('searchSection');
+    const resultSection = document.getElementById('resultSection');
+    searchSection.style.display = 'none';
+    resultSection.style.display = 'block';
+
+    let html = '<div class="result-title">📋 ' + person.name + ' 的考核成绩</div>';
+
+    // 本人成绩
+    html += '<div class="score-card">';
+    html += '<h3>👤 本人成绩</h3>';
+    html += '<div class="score-grid">';
+    html += '<div class="score-item"><div class="label">🤖 AI工具使用与岗位匹配度得分</div><div class="value ai">' + person.ai_match + '</div></div>';
+    html += '<div class="score-item"><div class="label">🤖 AI工具使用-季度考核综合评分</div><div class="value ai">' + person.ai_score + '</div></div>';
+    html += '<div class="score-item"><div class="label">📝 协同工具使用与岗位匹配度得分</div><div class="value doc">' + person.doc_match + '</div></div>';
+    html += '<div class="score-item"><div class="label">📝 协同工具使用-季度考核综合评分</div><div class="value doc">' + person.doc_score + '</div></div>';
+    html += '</div></div>';
+
+    // 如果是主管，显示下辖成员
+    if (person.role === 'manager' || person.role === 'special_manager') {
+        const subordinates = getSubordinates(person);
+        if (subordinates.length > 0) {
+            html += '<div class="sub-table">';
+            html += '<h3>👥 管辖范围内成员成绩明细（共 ' + subordinates.length + ' 人）</h3>';
+            html += '<table><thead><tr>';
+            html += '<th>姓名</th><th>工号</th><th>四级部门</th><th>五级部门</th><th>六级部门</th>';
+            html += '<th>AI匹配度</th><th>AI综合评分</th><th>协同匹配度</th><th>协同综合评分</th>';
+            html += '</tr></thead><tbody>';
+            subordinates.forEach(sub => {
+                const isSelf = sub.id === person.id;
+                html += '<tr' + (isSelf ? ' class="self-row"' : '') + '>';
+                html += '<td>' + sub.name + '</td>';
+                html += '<td>' + sub.id + '</td>';
+                html += '<td>' + sub.dept4 + '</td>';
+                html += '<td>' + sub.dept5 + '</td>';
+                html += '<td>' + sub.dept6 + '</td>';
+                html += '<td>' + sub.ai_match + '</td>';
+                html += '<td>' + sub.ai_score + '</td>';
+                html += '<td>' + sub.doc_match + '</td>';
+                html += '<td>' + sub.doc_score + '</td>';
+                html += '</tr>';
+            });
+            html += '</tbody></table></div>';
+        }
+    }
+
+    html += '<button class="btn-back" onclick="goBack()">⬅️ 返回查询</button>';
+    resultSection.innerHTML = html;
+}
+
+function getSubordinates(person) {
+    let subs = [];
+
+    if (person.role === 'special_manager') {
+        const rule = SPECIAL_MANAGERS[person.id];
+        if (!rule) return [];
+
+        if (rule.type === 'dept4') {
+            subs = ALL_DATA.filter(p => p.dept4 === rule.values[0]);
+            if (rule.sort_by_dept6) {
+                subs.sort((a, b) => {
+                    const d6a = a.dept6 || '';
+                    const d6b = b.dept6 || '';
+                    if (d6a !== d6b) return d6a.localeCompare(d6b, 'zh-CN');
+                    return a.name.localeCompare(b.name, 'zh-CN');
+                });
+            }
+        } else if (rule.type === 'dept5') {
+            subs = ALL_DATA.filter(p => rule.values.includes(p.dept5));
+            subs.sort((a, b) => {
+                const d5a = a.dept5 || '';
+                const d5b = b.dept5 || '';
+                if (d5a !== d5b) return d5a.localeCompare(d5b, 'zh-CN');
+                return a.name.localeCompare(b.name, 'zh-CN');
+            });
+        }
+    } else if (person.role === 'manager') {
+        // 常规主管管辖规则
+        if (person.dept4 === '餐饮群总部') {
+            // 与本人六级部门相同
+            subs = ALL_DATA.filter(p => p.dept6 === person.dept6);
+        } else if (person.dept4 === '大TQ事业') {
+            // 与本人五级部门相同
+            subs = ALL_DATA.filter(p => p.dept5 === person.dept5);
+        } else if (person.dept4 === '董事长室') {
+            // 与本人五级部门相同
+            subs = ALL_DATA.filter(p => p.dept5 === person.dept5);
+        }
+        subs.sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'));
+    }
+
+    return subs;
+}
+
+function goBack() {
+    document.getElementById('searchSection').style.display = 'block';
+    document.getElementById('resultSection').style.display = 'none';
+    document.getElementById('resultSection').innerHTML = '';
+    document.getElementById('nameInput').value = '';
+    document.getElementById('idInput').value = '';
+}
+
+// 回车键触发查询
+document.getElementById('nameInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') document.getElementById('idInput').focus();
+});
+document.getElementById('idInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') doSearch();
+});
+</script>
+</body>
+</html>
